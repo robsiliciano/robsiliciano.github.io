@@ -15,6 +15,24 @@ a:hover {
   text-decoration: underline;
 }
 
+/* KaTeX Equations */
+body {
+  counter-reset: equation-number;
+}
+
+.numbered-equation {
+  position: relative;
+  counter-increment: equation-number;
+}
+
+.numbered-equation::after {
+  content: "(" counter(equation-number) ")";
+  position: absolute;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
 /* Notes layout */
 ul.notes {
   list-style: none;

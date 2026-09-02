@@ -1,0 +1,8 @@
+{% component katex(label: string = "", numbered: bool = false) %}
+<div
+{%- if label %} id="equation-{{ label }}"{% endif %}
+{%- if numbered %} class="numbered-equation"{% endif -%}
+>
+<script type="math/tex mode=display">{{ body | trim | safe }}</script>
+</div>
+{% endcomponent katex %}

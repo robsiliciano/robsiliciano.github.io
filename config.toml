@@ -3,7 +3,8 @@ title = "Robert's Notes"
 
 compile_sass = true
 
+[markdown]
+insert_anchor_links = "heading"
+
 [markdown.highlighting]
 theme = "catppuccin-latte"
-
-insert_anchor_links = "heading"

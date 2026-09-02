@@ -40,9 +40,9 @@ The factor \\( \hat{\theta} \\) is the coefficient from regressing \\( Y_i \\) o
 
 Then, the CUPED estimator is just the difference in means of the adjusted outcomes.
 
-{% katex() %}
+{% <katex> %}
 \tau_{\textrm{CUPED}} = \frac{1}{\sum_{T_i = 1} 1} \sum_{T_i = 1} \tilde{Y}_i - \frac{1}{\sum_{T_i = 0} 1} \sum_{T_i = 0} \tilde{Y}_i
-{% end %}
+{% </katex> %}
 
 It turns out that this is an unbiased estimator: \\( \mathbb{E}(\tau_{\textrm{CUPED}}) = \mathbb{E}(\tau_{\textrm{A/B}}) = \tau \\). Furthermore, it has lower error, through lower variance, provided there's a nonzero correlation between \\( Y_i \\) and \\( X_i \\).
 
@@ -54,14 +54,14 @@ The typical analogue would be covariates in a linear regression.
 
 With the **Frisch–Waugh–Lovell theorem**, you can residualize \\( Y_i \\) and \\( T_i \\) by regressing both of them on \\( X_i \\).
 
-{% katex() %}
+{% <katex> %}
 \begin{align*}
   Y_i &= \alpha_Y + \theta \cdot X_i + \epsilon_Y  \\
   \tilde{Y}_i &= Y_i - \hat{\alpha}_Y - \hat{\theta} \cdot X_i  \\
   T_i &= \alpha_T + \beta_T \cdot X_i + \tilde{T}_i \\
   \tilde{T}_i &= T_i - \hat{\alpha}_T - \hat{\beta}_T \cdot X_i  \\
 \end{align*}
-{% end %}
+{% </katex> %}
 
 Then, you can recover \\( \tau \\) easily from regressing \\( \tilde{Y}_i \\) on \\( \tilde{T}_i \\).
 
@@ -79,7 +79,7 @@ On the other hand, linear regression also subtracts a scalar \\( \hat{\alpha}_Y 
 \\[  \tilde{Y}_i = Y_i - \hat{\alpha}_Y - \hat{\theta} X_i = \tilde{Y}^{\textrm{CUPED}}_i - \hat{\alpha}_Y  \\]
 
 The level change turns out not to matter for the CUPED estimator, since it would cancel between treatment and control. If you computed the CUPED estimator with the proper residuals \\( \tilde{Y}_i \\), you'd get the exact same result.
-{% katex() %}
+{% <katex> %}
 \begin{align*}
   &\frac{1}{\sum_{T_i = 1} 1} \sum_{T_i = 1} \tilde{Y}_i - \frac{1}{\sum_{T_i = 0} 1} \sum_{T_i = 0} \tilde{Y}_i \\
   &= \frac{1}{\sum_{T_i = 1} 1} \sum_{T_i = 1} (\tilde{Y}^{\textrm{CUPED}}_i - \hat{\alpha}_Y) - \frac{1}{\sum_{T_i = 0} 1} \sum_{T_i = 0} (\tilde{Y}^{\textrm{CUPED}}_i - \hat{\alpha}_Y) \\
@@ -88,7 +88,7 @@ The level change turns out not to matter for the CUPED estimator, since it would
   &= \frac{1}{\sum_{T_i = 1} 1} \sum_{T_i = 1} \tilde{Y}^{\textrm{CUPED}}_i - \frac{1}{\sum_{T_i = 0} 1} \sum_{T_i = 0} \tilde{Y}^{\textrm{CUPED}}_i \\
   &= \tau_{\textrm{CUPED}}
 \end{align*}
-{% end %}
+{% </katex> %}
 
 The CUPED version is faster and simpler to calculate, but still gets you where you need to go.
 
@@ -98,7 +98,7 @@ The other main difference between the two methods is that linear regression need
 
 To put it another way, let's start with the FWL equation and move towards CUPED.
 
-{% katex() %}
+{% <katex> %}
 \begin{align*}
   \tilde{Y}_i &= \tau \tilde{T}_i + e \\
   \tilde{Y}^{\textrm{CUPED}}_i - \hat{\alpha}_Y &= \tau \tilde{T}_i + e \\
@@ -106,7 +106,7 @@ To put it another way, let's start with the FWL equation and move towards CUPED.
   \tilde{Y}^{\textrm{CUPED}}_i &= \hat{\alpha}_Y + \tau \left(T_i - \hat{\alpha}_T - \hat{\beta}_T \cdot X_i \right) + e \\
   \tilde{Y}^{\textrm{CUPED}}_i &= \hat{\alpha}_Y - \tau \hat{\alpha}_T + \tau T_i + \left(e - \tau \hat{\beta}_T \cdot X_i \right)
 \end{align*}
-{% end %}
+{% </katex> %}
 
 The error here has the nice asymptotics for a regression (it's consistent and unbiased) where the regression estimate would happen to be \\( \tau_{\textrm{CUPED}} \\)!
 

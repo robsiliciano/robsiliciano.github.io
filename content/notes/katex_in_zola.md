@@ -108,23 +108,25 @@ Since we want "display" (not inline) rendering, we need to have `mode=display` i
 Anyways, this shortcode has no arguments but uses [body](https://www.getzola.org/documentation/content/shortcodes/#shortcodes-with-body) for the contents between the tags.
 
 You can call it with
+{% raw %}
 ```
-{%/* katex() */%}
-\begin{align}
-  y &= (x + 1)^2 \\
-    &= x^2 + 2x + 1
-\end{align}
-{%/* end */%}
-```
-
-This block will nicely render the multi-line equation!
-
 {% katex() %}
 \begin{align}
   y &= (x + 1)^2 \\
     &= x^2 + 2x + 1
 \end{align}
 {% end %}
+```
+{% endraw %}
+
+This block will nicely render the multi-line equation!
+
+{% <katex> %}
+\begin{align}
+  y &= (x + 1)^2 \\
+    &= x^2 + 2x + 1
+\end{align}
+{% </katex> %}
 
 
 ## The Alternative: All Shortcodes
